@@ -22,14 +22,14 @@ Shopify wants to build a system that:
 
 You are given a list of incoming notification events.
 Each event looks like:
-
+```
 {
   "id":       "n182",
   "shop_id":  "S1001",
   "type":     "order_created" | "order_updated" | "refund_issued" | "product_updated",
   "timestamp": 1731028300    # UNIX seconds
 }
-
+```
 💥 But there are complications:
 
 Events may arrive out of order
@@ -51,14 +51,14 @@ def process_notifications(events, max_per_minute=4):
 
 
 The function must return a dictionary:
-
+```
 {
   "cleaned_events": [...],          # sorted, deduplicated, validated
   "batches": [ [...], [...], ... ], # per-minute rate-limited chunks
   "aggregated": [ {...}, ... ],      # type counts per batch
   "invalid": [...],                 # invalid events
 }
-
+```
 🔍 Requirements
 1. Remove invalid events
 
